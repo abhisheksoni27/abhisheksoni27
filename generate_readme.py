@@ -430,6 +430,20 @@ def main() -> None:
         svg = build_svg(config, stats, ascii_lines, theme_name)
         (ROOT / f"{theme_name}_mode.svg").write_text(svg, encoding="utf-8")
 
+    # Bust GitHub Camo CDN cache so updates appear immediately
+    ver = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H%M%S")
+    readme = f"""<div align="center">
+  <a href="https://github.com/{config['username']}">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="dark_mode.svg?v={ver}" />
+      <source media="(prefers-color-scheme: light)" srcset="light_mode.svg?v={ver}" />
+      <img alt="{config['username']}'s GitHub Profile" src="dark_mode.svg?v={ver}" width="100%" />
+    </picture>
+  </a>
+</div>
+"""
+    (ROOT / "README.md").write_text(readme, encoding="utf-8")
+
 
 if __name__ == "__main__":
     main()
